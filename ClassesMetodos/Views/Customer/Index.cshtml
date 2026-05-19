@@ -8,12 +8,13 @@
     Novo Customer
 </a>
 
-<table>
+<table class="table table-striped table-responsive">
     <thead>
         <tr>
             <th>Id</th>
             <th>Name</th>
             <th>Email</th>
+            <th>Ações</th>
         </tr>
     </thead>
     <tbody>
@@ -21,8 +22,18 @@
         {
             <tr>
                 <td>@customer.Id</td>
-                <td>@customer.FirstName<td>
+                <td>@customer.FirstName</td>
                 <td>@customer.Email</td>
+                <td>
+                    <a  asp-controller="Customer"
+                        asp-action="Edit"
+                        asp-route-id="@customer.Id">
+                    Editar</a>
+                    <a asp-controller="Customer"
+                       asp-action="Delete"
+                       asp-route-id="@customer.Id">
+                    Deletar</a>
+                </td>
             </tr>
         }
     </tbody>
