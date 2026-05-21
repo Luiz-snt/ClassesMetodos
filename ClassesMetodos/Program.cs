@@ -28,5 +28,6 @@ app.MapControllerRoute(
     .WithStaticAssets();
 
 CustomerSeeds.Seed();
+ProductSeeds.Seed();
 
 app.Run();
