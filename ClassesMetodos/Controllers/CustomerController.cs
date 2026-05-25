@@ -73,6 +73,31 @@ namespace ClassesMetodos.Controllers
             return RedirectToAction(nameof(Index));
         }
 
-        
+        [HttpGet]
+        public IActionResult Update(int id)
+        {
+            if (id <= 0)
+                return BadRequest();
+
+            var customer = _customerRepository.GetById(id);
+            if (customer is null)
+                return NotFound();
+
+            return View(customer);
+        }
+
+        [HttpPost]
+        public IActionResult Update(int id, Customer customer)
+        {
+            if (id <= 0)
+                return BadRequest();
+
+            if (customer is null)
+                return BadRequest();
+
+            _customerRepository.Update(customer);
+
+            return RedirectToAction(nameof(Index));
+        }
     }
 }
