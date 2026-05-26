@@ -23,7 +23,7 @@ namespace Repository.Seeds
                 c1Address.Id = 1;
                 c1Address.FederalState = "SC";
                 c1Address.Street = "Rua dos Cachorros";
-                c1Address.Number = "24";
+                c1Address.Number = 24;
                 c1Address.Country = "Hu3zil";
                 c1Address.City = "Videira";
                 c1Address.PostalCode = "89560-000";

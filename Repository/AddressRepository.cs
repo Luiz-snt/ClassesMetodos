@@ -6,7 +6,7 @@ using System.Text;
 
 namespace Repository
 {
-    public class AddressRepository
+    public class AddressRepository : BaseRepository<Address>
     {
         public void Create(Address address)
         {
@@ -29,6 +29,7 @@ namespace Repository
             _address.PostalCode = address.PostalCode;
             _address.Country = address.Country;
             _address.FederalState = address.FederalState;
+            _address.AddressType = address.AddressType;
         }
 
         public Address GetById(int id)
@@ -37,7 +38,10 @@ namespace Repository
                 MyData.Addresses
                     .FirstOrDefault(x => x.Id == id);
 
-            if (address is null) return null!;
+            if (address == null)
+            { 
+                return null;
+            }
 
             return address;
         }
@@ -60,5 +64,34 @@ namespace Repository
             return maxId;
         }
 
+        public List<Address> GetByFederalState(string federalState)
+        {
+            List<Address> addresses = new List<Address>();
+
+            foreach (var a in MyData.Addresses)
+            {
+                if (a.FederalState.ToLower() == federalState.ToLower())
+                {
+                    addresses.Add(a);
+                }
+            }
+
+            return addresses;
+        }
+
+        public List<Address> GetByCountry(string country)
+        {
+            List<Address> countryAddresses = new List<Address>();
+
+            foreach (var a in MyData.Addresses)
+            {
+                if (a.Country.ToLower() == country.ToLower())
+                {
+                    countryAddresses.Add(a);
+                }
+            }
+
+            return countryAddresses;
+        }
     }
 }

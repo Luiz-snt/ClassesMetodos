@@ -3,7 +3,7 @@ using Repository.VirtualDatabase;
 
 namespace Repository
 {
-    public class CustomerRespository
+    public class CustomerRespository : BaseRepository<Customer>
     {
 
         public void Create(Customer customer)
@@ -57,19 +57,6 @@ namespace Repository
         public List<Customer> GetAll()
         {
             return MyData.Customers;
-        }
-
-        private int GetNextId()
-        {
-            //return MyData.Customers.Max(x => x.Id);
-
-            int maxId = 1;
-            foreach (var customer in MyData.Customers)
-            {
-                if (customer.Id > maxId)
-                    maxId = customer.Id;
-            }
-            return maxId;
         }
     }
 }

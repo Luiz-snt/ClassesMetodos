@@ -7,10 +7,12 @@ namespace ClassesMetodos.Controllers
     public class CustomerController : Controller
     {
         private CustomerRespository _customerRepository;
+        private AddressRepository _addressRepository;
 
         public CustomerController()
         {
             _customerRepository = new CustomerRespository();
+            _addressRepository = new AddressRepository();
         }
 
         [HttpGet]
@@ -32,6 +34,11 @@ namespace ClassesMetodos.Controllers
         {
             if (customer is null)
                 return View(customer);
+
+            foreach (var address in customer.Addresses)
+            {
+                _addressRepository.Create(address);
+            }
 
             _customerRepository.Create(customer);
 
@@ -94,6 +101,11 @@ namespace ClassesMetodos.Controllers
 
             if (customer is null)
                 return BadRequest();
+
+            foreach (var address in customer.Addresses)
+            {
+                _addressRepository.Update(address);
+            }
 
             _customerRepository.Update(customer);
 
